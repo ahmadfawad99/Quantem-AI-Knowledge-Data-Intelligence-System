@@ -1,0 +1,50 @@
+[
+    {
+        "date": "2024-02-01",
+        "staff_id": "QS01",
+        "name": "Alex Johnson",
+        "project": "London Office Fit-out",
+        "hours": 7.5,
+        "location": "Office"
+    },
+    {
+        "date": "2024-02-01",
+        "staff_id": "QS02",
+        "name": "Sam Taylor",
+        "project": "Manchester Reno",
+        "hours": 8.0,
+        "location": "Remote"
+    },
+    {
+        "date": "2024-02-02",
+        "staff_id": "QS01",
+        "name": "Alex Johnson",
+        "project": "London Office Fit-out",
+        "hours": 7.5,
+        "location": "Office"
+    },
+    {
+        "date": "2024-02-02",
+        "staff_id": "QS02",
+        "name": "Sam Taylor",
+        "project": "Bristol Warehouse",
+        "hours": 6.0,
+        "location": "Remote"
+    },
+    {
+        "date": "2024-02-05",
+        "staff_id": "QS01",
+        "name": "Alex Johnson",
+        "project": "London Office Fit-out",
+        "hours": 8.0,
+        "location": "Office"
+    },
+    {
+        "date": "2024-02-05",
+        "staff_id": "QS02",
+        "name": "Sam Taylor",
+        "project": "London Office Fit-out",
+        "hours": 8.0,
+        "location": "Office"
+    }
+]

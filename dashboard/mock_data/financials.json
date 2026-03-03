@@ -1,0 +1,20 @@
+[
+    {
+        "month": "Jan-2024",
+        "revenue": 1250000,
+        "forecast": 1200000,
+        "profit_margin": 15.5
+    },
+    {
+        "month": "Feb-2024",
+        "revenue": 1400000,
+        "forecast": 1350000,
+        "profit_margin": 16.2
+    },
+    {
+        "month": "Mar-2024",
+        "revenue": 1100000,
+        "forecast": 1300000,
+        "profit_margin": 14.8
+    }
+]
