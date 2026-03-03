@@ -4,10 +4,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from typing import List, Optional
-import models.models as models
-from auth import verify_password, create_access_token, get_password_hash, ACCESS_TOKEN_EXPIRE_MINUTES
-from database import SessionLocal, engine
-import auth
+from . import models
+from .auth import verify_password, create_access_token, get_password_hash, ACCESS_TOKEN_EXPIRE_MINUTES
+from .database import SessionLocal, engine
+from . import auth
 from datetime import timedelta
 from jose import JWTError, jwt
 import datetime
@@ -449,7 +449,7 @@ def create_user(user: UserCreate, current_user: models.User = Depends(get_curren
     # Send email
     email_sent = False
     try:
-        from email_service import send_onboarding_email
+        from .email_service import send_onboarding_email
         if user.email:
             email_sent = send_onboarding_email(user.email, user.first_name, user.last_name, user.username, temp_password)
     except Exception as e:
@@ -514,7 +514,7 @@ def resend_user_email(user_id: int, current_user: models.User = Depends(get_curr
     # Send email
     email_sent = False
     try:
-        from email_service import send_onboarding_email
+        from .email_service import send_onboarding_email
         email_sent = send_onboarding_email(db_user.email, db_user.first_name, db_user.last_name, db_user.username, temp_password)
     except Exception as e:
         print(f"Error sending email: {e}")
