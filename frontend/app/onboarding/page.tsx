@@ -28,7 +28,7 @@ export default function OnboardingPage() {
 
         try {
             const token = localStorage.getItem('token');
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/users/me/onboard`, {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/users/me/onboard`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

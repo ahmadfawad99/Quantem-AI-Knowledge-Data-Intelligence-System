@@ -60,7 +60,7 @@ export default function MyProjectsPage() {
     const fetchProjects = async () => {
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/projects`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/projects`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {
@@ -79,7 +79,7 @@ export default function MyProjectsPage() {
         // Since we don't have a dedicated /members endpoint yet that only returns members,
         // we can use the /projects/{id} endpoint which already returns contacts.
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/projects/${projectId}`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/projects/${projectId}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {

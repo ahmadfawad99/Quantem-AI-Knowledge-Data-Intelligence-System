@@ -39,7 +39,7 @@ export default function MarketHub() {
     const fetchReports = async () => {
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/market-reports`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/market-reports`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {
@@ -54,7 +54,7 @@ export default function MarketHub() {
     };
 
     const handleDownload = async (reportId: number, filePath: string) => {
-        window.open(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/${filePath}`, '_blank');
+        window.open(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/${filePath}`, '_blank');
     };
 
     const categories = ['All', 'RICS Monitor', 'Gleeds Report', 'Sector Analysis'];

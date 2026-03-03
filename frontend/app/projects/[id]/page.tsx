@@ -95,7 +95,7 @@ export default function ProjectDetail({ params }: { params: { id: string } }) {
     const fetchProject = async () => {
         const token = localStorage.getItem('token');
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/projects/${id}`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/projects/${id}`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {
@@ -816,11 +816,11 @@ function ReportsView({ project, formatCurrency }: { project: ProjectData, format
     const handleDownload = async (reportId: number, filePath: string) => {
         const token = localStorage.getItem('token');
         try {
-            await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/clients/me/downloads/${reportId}`, {
+            await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/clients/me/downloads/${reportId}`, {
                 method: 'POST',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
-            window.open(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/${filePath}`, '_blank');
+            window.open(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/${filePath}`, '_blank');
         } catch (e) {
             console.error("Download error:", e);
         }

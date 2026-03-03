@@ -33,10 +33,10 @@ export default function AdminConsole() {
 
         try {
             let endpoint = '';
-            if (activeTab === 'Companies') endpoint = `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/clients`;
-            else if (activeTab === 'Projects') endpoint = `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/projects`;
-            else if (activeTab === 'User Management') endpoint = `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/users`;
-            else if (activeTab === 'Market Hub') endpoint = `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/market-reports`;
+            if (activeTab === 'Companies') endpoint = `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/clients`;
+            else if (activeTab === 'Projects') endpoint = `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/projects`;
+            else if (activeTab === 'User Management') endpoint = `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/users`;
+            else if (activeTab === 'Market Hub') endpoint = `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/market-reports`;
 
             console.log(`Polling: ${endpoint}`);
 
@@ -53,21 +53,21 @@ export default function AdminConsole() {
 
             // If we are in Projects or Users tab, we also need the full list of clients for the dropdowns
             if (activeTab !== 'Companies') {
-                const cRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/clients`, {
+                const cRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/clients`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (cRes.ok) setClients(await cRes.json());
             }
 
             if (activeTab === 'User Management') {
-                const pRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/projects`, {
+                const pRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/projects`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (pRes.ok) setAllProjects(await pRes.json());
             }
 
             if (activeTab === 'Projects') {
-                const uRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/users`, {
+                const uRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/users`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (uRes.ok) setAllUsers(await uRes.json());
@@ -131,13 +131,13 @@ export default function AdminConsole() {
             let method = editingItem?.id ? 'PUT' : 'POST';
 
             if (activeTab === 'Companies') {
-                url = editingItem?.id ? `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/clients/${editingItem.id}` : `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/clients`;
+                url = editingItem?.id ? `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/clients/${editingItem.id}` : `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/clients`;
             } else if (activeTab === 'Projects') {
-                url = editingItem?.id ? `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/projects/${editingItem.id}` : `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/projects`;
+                url = editingItem?.id ? `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/projects/${editingItem.id}` : `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/projects`;
             } else if (activeTab === 'User Management') {
-                url = editingItem?.id ? `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/users/${editingItem.id}` : `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/users`;
+                url = editingItem?.id ? `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/users/${editingItem.id}` : `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/users`;
             } else if (activeTab === 'Market Hub') {
-                url = editingItem?.id ? `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/market-reports/${editingItem.id}` : `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/market-reports`;
+                url = editingItem?.id ? `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/market-reports/${editingItem.id}` : `${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/market-reports`;
             }
 
             const res = await fetch(url, {
@@ -202,7 +202,7 @@ export default function AdminConsole() {
         };
 
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/projects/${quickAssignProject.id}`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/projects/${quickAssignProject.id}`, {
                 method: 'PUT',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -234,7 +234,7 @@ export default function AdminConsole() {
         setIsLoading(true);
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/users/${userId}`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/users/${userId}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -255,7 +255,7 @@ export default function AdminConsole() {
         setIsLoading(true);
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/users/${userId}/resend-email`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/users/${userId}/resend-email`, {
                 method: 'POST',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -490,7 +490,7 @@ export default function AdminConsole() {
                                                                 e.stopPropagation();
                                                                 if (!confirm('Delete this market report?')) return;
                                                                 const token = localStorage.getItem('token');
-                                                                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}/admin/market-reports/${item.id}`, {
+                                                                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001'}`}/admin/market-reports/${item.id}`, {
                                                                     method: 'DELETE',
                                                                     headers: { 'Authorization': `Bearer ${token}` }
                                                                 });
