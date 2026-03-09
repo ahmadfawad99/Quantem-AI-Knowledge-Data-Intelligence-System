@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { LayoutDashboard, Shield, Building2, LogOut, User, Bell, Search, ChevronDown } from 'lucide-react';
+import { LayoutDashboard, Shield, Building2, LogOut, User, Bell, Search, ChevronDown, Bot } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 
 export default function Navbar() {
@@ -30,6 +30,7 @@ export default function Navbar() {
     const navItems = [
         { label: 'Dashboard', href: '/', icon: LayoutDashboard },
         { label: 'My Projects', href: '/projects', icon: Building2 },
+        { label: 'AI Assistant', href: '/ai-assistant', icon: Bot },
     ];
 
     if (user?.role === 'Quantem_Admin') {

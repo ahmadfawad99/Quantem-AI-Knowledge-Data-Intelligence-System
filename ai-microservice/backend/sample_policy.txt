@@ -1,0 +1,8 @@
+Internal Policy: Travel Reimbursement
+Effective Date: 2024-01-01
+Author: Finance Department
+
+1. Mileage: Employees can claim 45p per mile for business travel using personal vehicles.
+2. Meals: Maximum daily allowance is £40 for overnight stays.
+3. Hotels: Must be booked via the internal portal for stays over 2 nights.
+4. Receipts: All claims must be accompanied by digital receipts uploaded within 30 days.

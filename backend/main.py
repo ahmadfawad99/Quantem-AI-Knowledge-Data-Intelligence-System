@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
 from fastapi import FastAPI, Depends, HTTPException, status, Security
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
@@ -141,6 +145,9 @@ class TimelineEventBase(BaseModel):
 class TimelineEventCreate(TimelineEventBase):
     pass
 
+class ChatRequest(BaseModel):
+    query: str
+
 # Helper for Activity Logging
 def log_activity(db: Session, user_id: int, action: str, details: str, project_id: int = None):
     log = models.ActivityLog(user_id=user_id, action=action, details=details, project_id=project_id)
@@ -167,12 +174,15 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: Session = De
         client_id: int = payload.get("client_id")
         role: str = payload.get("role")
         if username is None:
+            print("Token Validation Error: Username (sub) is None")
             raise credentials_exception
         token_data = auth.TokenData(username=username, client_id=client_id, role=role)
-    except JWTError:
+    except JWTError as e:
+        print(f"Token Validation Error: JWT Decode Exception - {str(e)}")
         raise credentials_exception
     user = db.query(models.User).filter(models.User.username == token_data.username).first()
     if user is None:
+        print(f"Token Validation Error: User '{token_data.username}' not found in DB")
         raise credentials_exception
     return user
 
@@ -186,8 +196,9 @@ async def login_for_access_token(db: Session = Depends(get_db), form_data: OAuth
             headers={"WWW-Authenticate": "Bearer"},
         )
     access_token_expires = timedelta(minutes=auth.ACCESS_TOKEN_EXPIRE_MINUTES)
+    client_name = user.client.name if user.client else None
     access_token = create_access_token(
-        data={"sub": user.username, "client_id": user.client_id, "role": user.role}, 
+        data={"sub": user.username, "client_id": user.client_id, "role": user.role, "client_name": client_name}, 
         expires_delta=access_token_expires
     )
     return {
@@ -697,6 +708,38 @@ def delete_project_report(report_id: int, current_user: models.User = Depends(ge
     db.commit()
     log_activity(db, current_user.id, "Delete Project Report", f"Deleted report {db_report.title} from project {db_report.project_id}", db_report.project_id)
     return {"status": "success"}
+
+# --- AI ASSISTANT ENDPOINTS (LOCAL RAG) ---
+@app.post("/admin/index-data")
+def trigger_data_ingestion(current_user: models.User = Depends(get_current_user)):
+    """Admin only endpoint to read the CSV and build the ChromaDB vector index."""
+    if current_user.role != "Quantem_Admin": 
+        raise HTTPException(status_code=403, detail="Only Admins can re-index data.")
+    
+    import ai_engine
+    result = ai_engine.ingest_csv_data()
+    return result
+
+@app.post("/api/chat")
+def chat_with_assistant(request: ChatRequest, current_user: models.User = Depends(get_current_user)):
+    """Secure endpoint where users can ask questions about the data they have access to."""
+    import ai_engine
+    
+    # 1. Determine User's Data Scope (RBAC)
+    authorized_company = None
+    if current_user.role != "Quantem_Admin":
+        if current_user.client:
+            authorized_company = current_user.client.name
+        else:
+            return {"answer": "You do not belong to a valid client company to query this data.", "citations": []}
+    
+    # 2. Call the deterministic Data Analyst Agent
+    result = ai_engine.generate_deterministic_answer(
+        user_query=request.query, 
+        authorized_company=authorized_company
+    )
+    
+    return result
 
 @app.get("/")
 def read_root():

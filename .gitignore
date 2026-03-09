@@ -31,3 +31,34 @@ Thumbs.db
 # Mobile
 mobile/
 
+# AI Microservice
+ai-microservice/backend/venv/
+ai-microservice/backend/__pycache__/
+ai-microservice/backend/*.py[cod]
+ai-microservice/backend/.env
+ai-microservice/backend/chat_history/
+ai-microservice/backend/qdrant_storage_v2/
+ai-microservice/backend/uploaded_sources/
+ai-microservice/frontend/node_modules/
+ai-microservice/frontend/.next/
+ai-microservice/frontend/out/
+ai-microservice/frontend/build/
+ai-microservice/frontend/.env*
+
+# Vectors & DBs
+qdrant_storage_v2/
+*.db
+*.sqlite-journal
+backend/vector_store/
+
+# Setup
+OllamaSetup.exe
+
+# Temporary
+tmp_test_rag.py
+.gemini/
+.agents/
+.agent/
+_agents/
+_agent/
+

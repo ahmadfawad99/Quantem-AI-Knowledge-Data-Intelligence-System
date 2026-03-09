@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+pandas
+pyxlsb
+openai
+python-dotenv
+python-jose[cryptography]
+openpyxl
+qdrant-client
+langchain
+langchain-openai
+langchain-google-genai
+langchain-qdrant
+pypdf
+python-docx
+unstructured
+beautifulsoup4
