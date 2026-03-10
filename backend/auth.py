@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
@@ -5,7 +6,7 @@ import bcrypt
 from pydantic import BaseModel
 
 # Security configurations (should be in .env in production)
-SECRET_KEY = "SUPER_SECRET_KEY_FOR_POC"
+SECRET_KEY = os.getenv("SECRET_KEY", "SUPER_SECRET_KEY_FOR_POC")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 

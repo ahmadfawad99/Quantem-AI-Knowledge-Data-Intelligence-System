@@ -23,7 +23,7 @@ provider = os.getenv("LLM_PROVIDER", "openai")
 rag = RAGEngine(provider=provider)
 
 # Security configurations - MUST MATCH THE MAIN PORTAL
-SECRET_KEY = "SUPER_SECRET_KEY_FOR_POC"
+SECRET_KEY = os.getenv("SECRET_KEY", "SUPER_SECRET_KEY_FOR_POC")
 ALGORITHM = "HS256"
 
 app = FastAPI(title="Quantem AI Analyst Microservice")
